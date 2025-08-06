@@ -1,8 +1,25 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Star } from 'lucide-react';
+import { Star, ShoppingBag, UtensilsCrossed } from 'lucide-react';
+
+const orderHistory = [
+    {
+        id: 'ORD-001',
+        date: '2024-07-22',
+        total: 9.00,
+        items: ['Latte', 'Croissant']
+    },
+    {
+        id: 'ORD-002',
+        date: '2024-07-20',
+        total: 4.50,
+        items: ['Cappuccino']
+    }
+];
+
 
 export default function ProfilePage() {
   return (
@@ -51,10 +68,30 @@ export default function ProfilePage() {
           <h2 className="font-headline text-xl font-bold text-foreground">
             Historial de Pedidos
           </h2>
-          <div className="mt-4 flex h-24 items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/50 bg-card">
-            <p className="text-muted-foreground">No hay pedidos recientes.</p>
-          </div>
+          {orderHistory.length > 0 ? (
+            <div className="mt-4 space-y-4">
+                {orderHistory.map(order => (
+                    <Card key={order.id}>
+                        <CardHeader>
+                            <CardTitle className="flex justify-between items-center text-lg">
+                                <span>Pedido #{order.id.split('-')[1]}</span>
+                                <span className="text-primary font-bold">${order.total.toFixed(2)}</span>
+                            </CardTitle>
+                            <CardDescription>{new Date(order.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">{order.items.join(', ')}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+          ) : (
+            <div className="mt-4 flex h-24 items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/50 bg-card">
+              <p className="text-muted-foreground">No hay pedidos recientes.</p>
+            </div>
+          )}
         </section>
+
         <section className="mt-6">
           <h2 className="font-headline text-xl font-bold text-foreground">
             Favoritos

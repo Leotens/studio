@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -10,18 +11,27 @@ import { Label } from '@/components/ui/label';
 import { products } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useCart } from '@/hooks/use-cart';
 
 // We'll use the first product with size options as a sample
-const product = products.find((p) => p.options?.size)!;
+const sampleProduct = products.find((p) => p.options?.size)!;
 
 export default function ProductDetailPage() {
-  const [size, setSize] = useState(product.options?.size?.[1] || '');
+  const [size, setSize] = useState(sampleProduct.options?.size?.[1] || '');
   const { toast } = useToast();
+  const { addToCart } = useCart();
+
 
   const handleAddToCart = () => {
+    addToCart(sampleProduct);
     toast({
       title: '¡Añadido al carrito!',
-      description: `${product.name} (${size}) se ha añadido a tu carrito.`,
+      description: `${sampleProduct.name} ${size ? `(${size})` : ''} se ha añadido a tu carrito.`,
+      action: (
+        <Button asChild variant="secondary">
+          <Link href="/cart">Ver Carrito</Link>
+        </Button>
+      )
     });
   };
 
@@ -39,8 +49,8 @@ export default function ProductDetailPage() {
       <main className="flex-1 overflow-y-auto">
         <div className="relative h-80 w-full">
           <Image
-            src={product.image}
-            alt={product.name}
+            src={sampleProduct.image}
+            alt={sampleProduct.name}
             fill
             className="object-cover"
             data-ai-hint="latte"
@@ -48,17 +58,17 @@ export default function ProductDetailPage() {
         </div>
         <div className="p-6">
           <h1 className="font-headline text-3xl font-bold text-foreground">
-            {product.name}
+            {sampleProduct.name}
           </h1>
           <p className="mt-2 text-2xl font-semibold text-primary">
-            ${product.price.toFixed(2)}
+            ${sampleProduct.price.toFixed(2)}
           </p>
           <p className="mt-4 text-base text-muted-foreground">
-            {product.description}
+            {sampleProduct.description}
           </p>
         </div>
 
-        {product.options?.size && (
+        {sampleProduct.options?.size && (
           <div className="p-6 pt-0">
             <h2 className="text-lg font-semibold text-foreground">Tamaño</h2>
             <RadioGroup
@@ -66,7 +76,7 @@ export default function ProductDetailPage() {
               onValueChange={setSize}
               className="mt-4 grid grid-cols-3 gap-4"
             >
-              {product.options.size.map((option) => (
+              {sampleProduct.options.size.map((option) => (
                 <div key={option}>
                   <RadioGroupItem
                     value={option}

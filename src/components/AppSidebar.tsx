@@ -16,6 +16,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
+import { useCart } from '@/hooks/use-cart';
+import { Badge } from './ui/badge';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Home' },
@@ -25,6 +27,7 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { items } = useCart();
 
   return (
     <Sidebar>
@@ -49,9 +52,16 @@ export default function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-         <Button variant="outline">
-            <ShoppingCart className="mr-2" />
-            Ver Carrito
+         <Button variant="outline" className="w-full relative" asChild>
+            <Link href="/cart">
+              <ShoppingCart className="mr-2" />
+              Ver Carrito
+              {items.length > 0 && (
+                <Badge className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  {items.length}
+                </Badge>
+              )}
+            </Link>
          </Button>
       </SidebarFooter>
     </Sidebar>

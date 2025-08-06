@@ -1,9 +1,11 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/AppSidebar';
+import { CartProvider } from '@/hooks/use-cart';
 
 export const metadata: Metadata = {
   title: 'AURA Cafe App',
@@ -26,14 +28,16 @@ export default function RootLayout({
         />
       </head>
       <body className={cn("font-body antialiased")}>
-        <SidebarProvider>
-            <div className="relative mx-auto flex min-h-screen w-full max-w-sm flex-col bg-background shadow-2xl">
-              <AppSidebar />
-              <SidebarInset>
-                <div className="flex-1 pb-20">{children}</div>
-              </SidebarInset>
-            </div>
-        </SidebarProvider>
+        <CartProvider>
+          <SidebarProvider>
+              <div className="relative mx-auto flex min-h-screen w-full max-w-sm flex-col bg-background shadow-2xl">
+                <AppSidebar />
+                <SidebarInset>
+                  <div className="flex-1 pb-20">{children}</div>
+                </SidebarInset>
+              </div>
+          </SidebarProvider>
+        </CartProvider>
         <Toaster />
       </body>
     </html>
