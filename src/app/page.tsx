@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { products } from '@/lib/data';
 import { ProductCard } from '@/components/ProductCard';
@@ -11,7 +12,7 @@ export default function Home() {
   return (
     <div className="flex h-full flex-col">
       <main className="flex-1 overflow-y-auto">
-        <header className="p-6 pt-8 flex justify-between items-center">
+        <header className="p-6 flex justify-between items-center">
           <AuraLogo className="!text-3xl" />
           <SidebarTrigger />
         </header>
