@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import { products } from '@/lib/data';
-import BottomNav from '@/components/BottomNav';
 import { ProductCard } from '@/components/ProductCard';
 import AuraLogo from '@/components/AuraLogo';
+import { SidebarTrigger } from '@/components/ui/sidebar';
+
 
 export default function Home() {
   const featuredProducts = products.filter((p) => p.featured);
@@ -10,8 +11,9 @@ export default function Home() {
   return (
     <div className="flex h-full flex-col">
       <main className="flex-1 overflow-y-auto">
-        <header className="p-6 pt-8">
+        <header className="p-6 pt-8 flex justify-between items-center">
           <AuraLogo className="!text-3xl" />
+          <SidebarTrigger />
         </header>
 
         <section className="px-6 pb-6">
@@ -59,7 +61,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <BottomNav />
     </div>
   );
 }

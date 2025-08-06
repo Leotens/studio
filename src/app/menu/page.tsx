@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import BottomNav from '@/components/BottomNav';
 import { products } from '@/lib/data';
 import type { Product } from '@/lib/data';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 
 const MenuCategory = ({
   title,
@@ -46,17 +46,17 @@ export default function MenuPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="sticky top-0 z-10 bg-background/80 p-6 backdrop-blur-sm">
+      <header className="sticky top-0 z-10 bg-background/80 p-6 backdrop-blur-sm flex justify-between items-center">
         <h1 className="font-headline text-3xl font-bold text-foreground">
           Menú
         </h1>
+        <SidebarTrigger />
       </header>
       <main className="flex-1 overflow-y-auto">
         <MenuCategory title="Café Caliente" items={hotCoffees} />
         <MenuCategory title="Café Frío" items={coldCoffees} />
         <MenuCategory title="Postres" items={desserts} />
       </main>
-      <BottomNav />
     </div>
   );
 }

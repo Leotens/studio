@@ -1,14 +1,18 @@
-import BottomNav from '@/components/BottomNav';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Star } from 'lucide-react';
 
 export default function ProfilePage() {
   return (
     <div className="flex h-full flex-col">
-      <main className="flex-1 overflow-y-auto p-6">
-        <header className="flex flex-col items-center gap-4">
+       <header className="flex items-center justify-between p-6">
+          <h1 className="font-headline text-3xl font-bold text-foreground">Perfil</h1>
+          <SidebarTrigger />
+        </header>
+      <main className="flex-1 overflow-y-auto p-6 pt-0">
+        <div className="flex flex-col items-center gap-4">
           <Avatar className="h-24 w-24 border-4 border-secondary">
             <AvatarImage
               src="https://placehold.co/100x100"
@@ -23,7 +27,7 @@ export default function ProfilePage() {
             </h1>
             <p className="text-muted-foreground">ana.sofia@example.com</p>
           </div>
-        </header>
+        </div>
 
         <section className="mt-8">
           <Card className="bg-secondary shadow-lg">
@@ -60,7 +64,6 @@ export default function ProfilePage() {
           </div>
         </section>
       </main>
-      <BottomNav />
     </div>
   );
 }
