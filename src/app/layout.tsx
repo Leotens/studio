@@ -33,7 +33,7 @@ export default function RootLayout({
               <div className="relative mx-auto flex min-h-screen w-full max-w-sm flex-col bg-background shadow-2xl">
                 <AppSidebar />
                 <SidebarInset>
-                  <div className="flex-1 pb-20">{children}</div>
+                  {children}
                 </SidebarInset>
               </div>
           </SidebarProvider>
