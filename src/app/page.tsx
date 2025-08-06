@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <div className="flex h-full flex-col">
       <main className="flex-1 overflow-y-auto">
-        <header className="p-6 flex justify-between items-center">
+        <header className="p-6 pb-0 flex justify-between items-center">
           <AuraLogo className="!text-3xl" />
           <SidebarTrigger />
         </header>
 
-        <section className="px-6 pb-6">
+        <section className="px-6 py-6">
           <div className="relative h-64 w-full overflow-hidden rounded-lg shadow-lg">
             <Image
               src="https://placehold.co/600x400"
